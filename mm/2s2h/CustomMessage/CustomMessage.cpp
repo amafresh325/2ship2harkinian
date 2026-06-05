@@ -11,7 +11,7 @@ CustomMessage::Entry activeCustomMessage;
 
 std::string CustomMessage::RemoveColorCodes(const std::string& input) {
     std::string output = input;
-    const std::vector<std::string> codes = { "%r", "%w", "%y", "%g", "%b", "%p" };
+    const std::vector<std::string> codes = { "%r", "%w", "%y", "%g", "%b", "%p", "%o", "%t", "%s" };
 
     for (const auto& code : codes) {
         size_t pos = 0;
@@ -52,6 +52,56 @@ void CustomMessage::ReplaceColorChars(std::string* msg) {
     CustomMessage::Replace(msg, "%g", "\x02");
     CustomMessage::Replace(msg, "%b", "\x03");
     CustomMessage::Replace(msg, "%p", "\x06");
+    CustomMessage::Replace(msg, "%o", "\x08");
+    CustomMessage::Replace(msg, "%t", "\x05");
+    CustomMessage::Replace(msg, "%s", "\x07");
+    CustomMessage::Replace(msg, "À", "\x80");
+    CustomMessage::Replace(msg, "Á", "\x81");
+    CustomMessage::Replace(msg, "Â", "\x82");
+    CustomMessage::Replace(msg, "Ä", "\x83");
+    CustomMessage::Replace(msg, "Ç", "\x84");
+    CustomMessage::Replace(msg, "È", "\x85");
+    CustomMessage::Replace(msg, "É", "\x86");
+    CustomMessage::Replace(msg, "Ê", "\x87");
+    CustomMessage::Replace(msg, "Ë", "\x88");
+    CustomMessage::Replace(msg, "Ì", "\x89");
+    CustomMessage::Replace(msg, "Í", "\x8A");
+    CustomMessage::Replace(msg, "Î", "\x8B");
+    CustomMessage::Replace(msg, "Ï", "\x8C");
+    CustomMessage::Replace(msg, "Ñ", "\x8D");
+    CustomMessage::Replace(msg, "Ò", "\x8E");
+    CustomMessage::Replace(msg, "Ò", "\x8E");
+    CustomMessage::Replace(msg, "Ó", "\x8F");
+    CustomMessage::Replace(msg, "Ô", "\x90");
+    CustomMessage::Replace(msg, "Ö", "\x91");
+    CustomMessage::Replace(msg, "Ù", "\x92");
+    CustomMessage::Replace(msg, "Ú", "\x93");
+    CustomMessage::Replace(msg, "Û", "\x94");
+    CustomMessage::Replace(msg, "Ü", "\x95");
+    CustomMessage::Replace(msg, "ß", "\x96");
+    CustomMessage::Replace(msg, "à", "\x97");
+    CustomMessage::Replace(msg, "á", "\x98");
+    CustomMessage::Replace(msg, "â", "\x99");
+    CustomMessage::Replace(msg, "ä", "\x9A");
+    CustomMessage::Replace(msg, "ç", "\x9B");
+    CustomMessage::Replace(msg, "è", "\x9C");
+    CustomMessage::Replace(msg, "é", "\x9D");
+    CustomMessage::Replace(msg, "ê", "\x9E");
+    CustomMessage::Replace(msg, "ë", "\x9F");
+    CustomMessage::Replace(msg, "ì", "\xA0");
+    CustomMessage::Replace(msg, "í", "\xA1");
+    CustomMessage::Replace(msg, "î", "\xA2");
+    CustomMessage::Replace(msg, "ï", "\xA3");
+    CustomMessage::Replace(msg, "ñ", "\xA4");
+    CustomMessage::Replace(msg, "ò", "\xA5");
+    CustomMessage::Replace(msg, "ó", "\xA6");
+    CustomMessage::Replace(msg, "ô", "\xA7");
+    CustomMessage::Replace(msg, "ö", "\xA8");
+    CustomMessage::Replace(msg, "ù", "\xA9");
+    CustomMessage::Replace(msg, "ú", "\xAA");
+    CustomMessage::Replace(msg, "û", "\xAB");
+    CustomMessage::Replace(msg, "ü", "\xAC");
+    CustomMessage::Replace(msg, "¡", "\xAD");
 }
 
 void CustomMessage::AddLineBreaks(std::string* msg) {

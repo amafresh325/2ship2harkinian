@@ -79,7 +79,7 @@ void Rando::MiscBehavior::SariasSongHint() {
         if (playedSariasSongState && gPlayState->msgCtx.ocarinaMode == OCARINA_MODE_PROCESS_RESTRICTED_SONG) {
             *should = true;
 
-            if (Message_ShouldAdvanceSilent(gPlayState)) {
+            if (gPlayState->state.input[0].press.button & BTN_A) {
                 if (gPlayState->msgCtx.choiceIndex == 0) {
                     playedSariasSongState = 2;
                     Audio_PlaySfx(NA_SE_SY_DECIDE);
@@ -108,17 +108,17 @@ void Rando::MiscBehavior::SariasSongHint() {
         CustomMessage::Entry entry;
         if (playedSariasSongState == 1) {
             entry.nextMessageID = 0x1B95;
-            entry.msg = "Call out to an old friend for help? You can only do this once.\x02\x11\xC2Yes\x11No";
+            entry.msg += "Eine alte Freundin um Hilfe rufen?\x11""%rDas geht nur einmal!%w\x02\x11\xC2Ja\x11Nein";
         } else if (playedSariasSongState == 2) {
             RandoCheckId randoCheckId = GetProgressiveCheckInLogic();
             entry.textboxType = TEXTBOX_TYPE_2;
 
             if (randoCheckId == RC_UNKNOWN) {
-                entry.msg = "... You call out but there is no response ...";
+                entry.msg = "... Du rufst, aber es kommt keine Antwort ...";
             } else {
-                entry.msg = "%g... Link? Is that you? Where have you been..?! Zelda has been worried sick about you! "
-                            "... You need my help?\x10 Alright but just this once. Search %y{{location}}%g, you will "
-                            "find what you need. Hurry now!";
+                entry.msg = "%g... Link? Bist du das? Wo warst du nur..?! Zelda hat sich schreckliche Sorgen um dich gemacht!\x10"
+                            "... Du brauchst meine Hilfe...? In Ordnung, aber nur dieses eine Mal.""\x10Ich denke gerade an...\x11%y{{location}}%g,\x10"
+                            "dort ist etwas, was du ben""\xA8""tigst...\x11""            Beeil dich!%w";
                 CustomMessage::Replace(&entry.msg, "{{location}}",
                                        Rando::StaticData::GetLocationNameForHint(randoCheckId, true));
                 Rando::RemoveItem(RI_SONG_SARIA);

@@ -18,11 +18,18 @@ void EnGirlA_SetupAction(EnGirlA* enGirlA, EnGirlAActionFunc action);
 
 #define RANDO_DESC_TEXT_ID 0x083F
 #define RANDO_CHOICE_TEXT_ID 0x0840
+// --- DAS HIER REINKOPIEREN ---
+namespace Rando {
+    namespace StaticData {
+        extern std::map<RandoItemId, std::string> ShopItemNames;
+    }
+}
+// -----------------------------
 
 static const std::vector<std::string> flavorTexts = {
-    "Buy it, you won't regret it!",   "A must-have for any adventurer!", "A great gift for a friend!",
-    "One of a kind, don't miss out!", "A great deal for the price!",     "On sale for a limited time!",
-    "Get it while it's hot!",         "Don't miss out on this deal!",
+    "Kauf es, du wirst es nicht bereuen!",   "Ein Must-have f" "\xAC" "r jeden Abenteurer!", "Ein tolles Geschenk f" "\xAC" "r einen Freund!",
+    "Einzigartig, lass dir das nicht entgehen!", "Ein super Deal f" "\xAC" "r den Preis!",     "Nur f" "\xAC" "r kurze Zeit im Angebot!",
+    "Greif zu, solange es hei" "\x96" " ist!",         "Kauf einfach DIKKAAAA!",
 };
 
 void EnGirlA_RandoDrawFunc(Actor* actor, PlayState* play) {
@@ -118,7 +125,7 @@ void renameStolenBombBag(u16* textId, bool* loadFromMessageTable) {
     auto randoSaveCheck = RANDO_SAVE_CHECKS[RC_BOMB_SHOP_ITEM_04_OR_CURIOSITY_SHOP_ITEM];
     auto randoStaticItem = Rando::StaticData::Items[randoSaveCheck.randoItemId];
     auto entry = CustomMessage::LoadVanillaMessageTableEntry(*textId);
-    entry.msg = "Tonight's special, stolen from the Bomb Shop: %r{{itemName}}%w. Check it out!\x19\xA8";
+    entry.msg = "Die heutige Spezialit""\x9A""t des Hauses – frisch geklaut aus dem Bombenshop: %r{{itemName}}%w. Schau es dir an!\x19\xA8";
     CustomMessage::Replace(
         &entry.msg, "{{itemName}}",
         Rando::StaticData::GetItemName(randoSaveCheck.randoItemId, false, RC_BOMB_SHOP_ITEM_04_OR_CURIOSITY_SHOP_ITEM));
@@ -130,7 +137,7 @@ void renameSpecialBargain(u16* textId, bool* loadFromMessageTable) {
     auto randoSaveCheck = RANDO_SAVE_CHECKS[RC_CURIOSITY_SHOP_SPECIAL_ITEM];
     auto randoStaticItem = Rando::StaticData::Items[randoSaveCheck.randoItemId];
     auto entry = CustomMessage::LoadVanillaMessageTableEntry(*textId);
-    entry.msg = "Tonight's bargain: %r{{itemName}}%w. Check it out!\x19\xA8";
+    entry.msg = "Das heutige Schn""\x9A""ppchen: %r{{itemName}}%w. Schau es dir an!\x19\xA8";
     CustomMessage::Replace(
         &entry.msg, "{{itemName}}",
         Rando::StaticData::GetItemName(randoSaveCheck.randoItemId, false, RC_CURIOSITY_SHOP_SPECIAL_ITEM));
@@ -140,7 +147,7 @@ void renameSpecialBargain(u16* textId, bool* loadFromMessageTable) {
 
 void ReplaceCannotBuyMessage(u16* textId, bool* loadFromMessageTable) {
     CustomMessage::Entry entry = {
-        .msg = "Sorry, you can't buy this right now.\xE0",
+        .msg = "Tut mir leid, das kannst du im Moment nicht kaufen.\xE0",
     };
 
     CustomMessage::LoadCustomMessageIntoFont(entry);
@@ -294,14 +301,22 @@ void Rando::ActorBehavior::InitEnGirlABehavior() {
         auto entry = CustomMessage::LoadVanillaMessageTableEntry(*textId);
         // Not using formatting here, to ensure the item name and price stay on one line
         entry.autoFormat = false;
-        entry.msg = "\x01{{itemName}}: {{rupees}} Rupees\x11\x00";
+        entry.msg = "\x01{{itemName}}: {{rupees}} Rubine\x11\x00";
         entry.msg += '\x00';
-        CustomMessage::Replace(&entry.msg, "{{itemName}}",
-                               Rando::StaticData::GetItemName(randoSaveCheck.randoItemId, false, randoCheckId));
+		
+		// --- DAS HIER REINKOPIEREN (Ersetzt das alte CustomMessage::Replace für itemName) ---
+        std::string shopName;
+        if (Rando::StaticData::ShopItemNames.count(randoSaveCheck.randoItemId)) {
+            shopName = Rando::StaticData::ShopItemNames[randoSaveCheck.randoItemId];
+        } else {
+            shopName = Rando::StaticData::GetItemName(randoSaveCheck.randoItemId, false, randoCheckId);
+        }
+        CustomMessage::Replace(&entry.msg, "{{itemName}}", shopName);
+		// -------------------------------------------------------------------					
         CustomMessage::Replace(&entry.msg, "{{rupees}}", std::to_string(randoSaveCheck.price));
 
         if (!Rando::IsItemObtainable(randoSaveCheck.randoItemId, randoCheckId) && randoSaveCheck.obtained) {
-            entry.msg += "Out of Stock";
+            entry.msg += "Ausverkauft";
         } else {
             entry.msg += flavorTexts[rand() % flavorTexts.size()];
         }
@@ -326,9 +341,18 @@ void Rando::ActorBehavior::InitEnGirlABehavior() {
         // Not using formatting here, to ensure the item name and price stay on one line
         entry.autoFormat = false;
         entry.firstItemCost = randoSaveCheck.price;
-        entry.msg = "\x01{{itemName}}: {{rupees}} Rupees\x02\x11\xC2I'll buy it\x11No thanks\xBF";
-        CustomMessage::Replace(&entry.msg, "{{itemName}}",
-                               Rando::StaticData::GetItemName(randoSaveCheck.randoItemId, false, randoCheckId));
+        entry.msg = "\x01{{itemName}}: {{rupees}} Rubine\x02\x11\xC2Ich kaufe es\x11Ne danke\xBF";
+		
+		// --- DAS HIER REINKOPIEREN ---
+        std::string shopName;
+        if (Rando::StaticData::ShopItemNames.count(randoSaveCheck.randoItemId)) {
+            shopName = Rando::StaticData::ShopItemNames[randoSaveCheck.randoItemId];
+        } else {
+            shopName = Rando::StaticData::GetItemName(randoSaveCheck.randoItemId, false, randoCheckId);
+        }
+        CustomMessage::Replace(&entry.msg, "{{itemName}}", shopName);
+		
+        // -----------------------------
         CustomMessage::Replace(&entry.msg, "{{rupees}}", std::to_string(randoSaveCheck.price));
 
         CustomMessage::LoadCustomMessageIntoFont(entry);
@@ -350,9 +374,9 @@ void Rando::ActorBehavior::InitEnGirlABehavior() {
         // Not using formatting here, to ensure the item name and price stay on one line
         entry.autoFormat = false;
         entry.firstItemCost = randoSaveCheck.price;
-        entry.msg = "\x01{{itemName}}: {{itemPrice}} Rupees\x11\x00";
+        entry.msg = "\x01{{itemName}}: {{itemPrice}} Rubine\x11\x00";
         entry.msg += '\x00';
-        entry.msg += "I need a mushroom to make this.\x1A";
+        entry.msg += "Ich brauche einen Pilz, um das herzustellen.\x1A";
         CustomMessage::Replace(&entry.msg, "{{itemName}}",
                                Rando::StaticData::GetItemName(randoSaveCheck.randoItemId, false, randoCheckId));
         CustomMessage::Replace(&entry.msg, "{{itemPrice}}", std::to_string(randoSaveCheck.price));
@@ -370,7 +394,7 @@ void Rando::ActorBehavior::InitEnGirlABehavior() {
         }
 
         auto entry = CustomMessage::LoadVanillaMessageTableEntry(*textId);
-        entry.msg = "I used this to make %r{{itemName}}%w, take it!\x19";
+        entry.msg = "Ich habe das benutzt, um %r{{itemName}}%w herzustellen, nimm es!\x19";
         CustomMessage::Replace(&entry.msg, "{{itemName}}",
                                Rando::StaticData::GetItemName(randoSaveCheck.randoItemId, true, randoCheckId));
 
@@ -396,7 +420,7 @@ void Rando::ActorBehavior::InitEnGirlABehavior() {
         auto randoSaveCheck = RANDO_SAVE_CHECKS[RC_BOMB_SHOP_ITEM_04_OR_CURIOSITY_SHOP_ITEM];
         auto entry = CustomMessage::LoadVanillaMessageTableEntry(*textId);
         entry.msg =
-            "If nothing devastating happens to Mommy tonight, we should be able to sell %r{{itemName}}%w.\x19\xA8";
+            "Wenn Mama heute Nacht nichts Schreckliches zust" "\xA8" "\x96" "t, sollten wir in der Lage sein %r{{itemName}}%w zu verkaufen.\x19\xA8";
         CustomMessage::Replace(&entry.msg, "{{itemName}}",
                                Rando::StaticData::GetItemName(randoSaveCheck.randoItemId, true,
                                                               RC_BOMB_SHOP_ITEM_04_OR_CURIOSITY_SHOP_ITEM));
@@ -409,7 +433,7 @@ void Rando::ActorBehavior::InitEnGirlABehavior() {
         auto randoSaveCheck = RANDO_SAVE_CHECKS[RC_BOMB_SHOP_ITEM_04_OR_CURIOSITY_SHOP_ITEM];
         auto randoStaticItem = Rando::StaticData::Items[randoSaveCheck.randoItemId];
         auto entry = CustomMessage::LoadVanillaMessageTableEntry(*textId);
-        entry.msg = "Thanks to a mishap, we did not receive our %r{{itemName}}%w stock. Maybe next time...\x19\xA8";
+        entry.msg = "Wegen eines Missgeschicks haben wir unseren Vorrat an %r{{itemName}}%w nicht erhalten. Vielleicht beim nächsten Mal...\x19\xA8";
         CustomMessage::Replace(&entry.msg, "{{itemName}}",
                                Rando::StaticData::GetItemName(randoSaveCheck.randoItemId, true,
                                                               RC_BOMB_SHOP_ITEM_04_OR_CURIOSITY_SHOP_ITEM));
@@ -422,7 +446,7 @@ void Rando::ActorBehavior::InitEnGirlABehavior() {
         auto randoSaveCheck = RANDO_SAVE_CHECKS[RC_BOMB_SHOP_ITEM_04_OR_CURIOSITY_SHOP_ITEM];
 
         auto entry = CustomMessage::LoadVanillaMessageTableEntry(*textId);
-        entry.msg = "It's over... Now we'll never sell %r{{itemName}}%w...\x19\xA8";
+        entry.msg = "Es ist vorbei... Jetzt werden wir %r{{itemName}}%w niemals verkaufen...\x19\xA8";
         CustomMessage::Replace(&entry.msg, "{{itemName}}",
                                Rando::StaticData::GetItemName(randoSaveCheck.randoItemId, true,
                                                               RC_BOMB_SHOP_ITEM_04_OR_CURIOSITY_SHOP_ITEM));
@@ -437,7 +461,7 @@ void Rando::ActorBehavior::InitEnGirlABehavior() {
         auto randoStaticItem = Rando::StaticData::Items[randoSaveCheck.randoItemId];
 
         auto entry = CustomMessage::LoadVanillaMessageTableEntry(*textId);
-        entry.msg = "We just got some new stock: %r{{itemName}}%w.\x19\xA8";
+        entry.msg = "Wir haben gerade eine neue Lieferung erhalten: %r{{itemName}}%w.\x19\xA8";
         CustomMessage::Replace(&entry.msg, "{{itemName}}",
                                Rando::StaticData::GetItemName(randoSaveCheck.randoItemId, true,
                                                               RC_BOMB_SHOP_ITEM_04_OR_CURIOSITY_SHOP_ITEM));

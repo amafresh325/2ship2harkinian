@@ -18,7 +18,7 @@ void replaceGetItemText(RandoCheckId randoCheckId, u16* textId, bool* loadFromMe
 
     auto entry = CustomMessage::LoadVanillaMessageTableEntry(*textId);
     entry.autoFormat = false;
-    entry.msg.assign("You received {{itemName}}!\x1C\x02\x10");
+    entry.msg.assign("Du erh""\x9A""ltst {{itemName}}!\x1C\x02\x10");
     CustomMessage::Replace(&entry.msg, "{{itemName}}",
                            Rando::StaticData::GetItemName(randoSaveCheck.randoItemId, true, randoCheckId));
     entry.icon = 0xFE; // No icon

@@ -983,7 +983,7 @@ void DrawItemsAndMasksTab() {
                 continue;
             }
 
-            std::string buttonLabel = "Give ";
+            std::string buttonLabel = "Gib ";
             buttonLabel += randoStaticItem.name;
             if (UIWidgets::Button(buttonLabel.c_str())) {
                 GameInteractor::Instance->events.emplace_back(GIEventGiveItem{
@@ -993,7 +993,7 @@ void DrawItemsAndMasksTab() {
                     .giveItem =
                         [](Actor* actor, PlayState* play) {
                             RandoItemId randoItemId = Rando::ConvertItem((RandoItemId)CUSTOM_ITEM_PARAM);
-                            std::string prefix = "You found";
+                            std::string prefix = "Du findest";
                             std::string message = Rando::StaticData::GetItemName(randoItemId);
 
                             CustomMessage::Entry entry = {

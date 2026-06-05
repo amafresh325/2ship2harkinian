@@ -19,8 +19,8 @@ std::map<u8, RandoCheckId> fairyCheckMap = {
 
 void ApplyClockTownGreatFairyHint(u16* textId, bool* loadFromMessageTable) {
     CustomMessage::Entry entry = {
-        .msg = "%wPlease, find the Stray Fairy who's lost! We will reward you with %g{{item1}}%w and maybe "
-               "even %g{{item2}}%w if you are worthy."
+        .msg = "%wBitte finde die %reine%w Verirrte Fee, die irgendwo in Termina weilt!\x10Wir w" "\xAC" "rden"
+               "dir auch %g{{item1}}%w geben und vielleicht sogar %g{{item2}}%w falls du dessen w" "\xAC" "rdig bist."
     };
 
     auto randoItem1Name = Rando::StaticData::GetItemName(RANDO_SAVE_CHECKS[RC_CLOCK_TOWN_GREAT_FAIRY].randoItemId, true,
@@ -39,7 +39,8 @@ void ApplyClockTownGreatFairyHint(u16* textId, bool* loadFromMessageTable) {
 
 void ApplyGreatFairyHint(u16* textId, bool* loadFromMessageTable, RandoCheckId randoCheckId) {
     CustomMessage::Entry entry = {
-        .msg = "%wPlease, find the Stray Fairies who match our color! We will reward you with %g{{itemName}}%w."
+        .msg = "%wBitte, finde die Verirrten Feen die von %rgleicher Farbe%w wie wir sind.\x10Wir würden dir auch "
+			   "%g{{itemName}}%w geben."
     };
     CustomMessage::Replace(
         &entry.msg, "{{itemName}}",

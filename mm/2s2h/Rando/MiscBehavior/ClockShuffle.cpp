@@ -315,23 +315,23 @@ bool Rando::ClockShuffle::IsTimeOwnedForClockShuffle(s32 day, u16 time) {
 
 std::string Rando::ClockShuffle::GetTimeDescriptionForMessage(s32 day, u16 time) {
     if (IsInTerminalRange(day, time)) {
-        return "%rFinal Hours%w";
+        return "%rletzten Stunden%w";
     }
 
     bool isNight = IsNight(time);
-    std::string description = isNight ? "%rNight of the " : "%rDawn of the ";
+    std::string description = isNight ? "%rNacht des " : "%rDämmerung des ";
 
     if (day == 1) {
-        description += "First";
+        description += "Ersten";
     } else if (day == 2) {
-        description += "Second";
+        description += "Zweiten";
     } else if (day == 3) {
-        description += "Third";
+        description += "Letzten";
     } else {
-        description += "Unknown";
+        description += "Unbekannten";
     }
 
-    description += " Day%w";
+    description += " Tages%w";
     return description;
 }
 
@@ -349,25 +349,25 @@ static void ProcessClockShuffleMessage(u16* textId, bool* loadFromMessageTable, 
 
     std::string destinationText;
     if (targetHalfDay == Rando::ClockItems::TERMINAL_STATE) {
-        destinationText = "%rFinal Hours%w";
+        destinationText = "%rLetzten Stunden%w";
     } else {
         int targetDay = (targetHalfDay / 2) + 1;
         bool isNight = (targetHalfDay & 1);
-        destinationText = isNight ? "%rNight of the " : "%rDawn of the ";
+        destinationText = isNight ? "%rNacht des " : "%rDämmerung des ";
         if (targetDay == 1) {
-            destinationText += "First";
+            destinationText += "Ersten";
         } else if (targetDay == 2) {
-            destinationText += "Second";
+            destinationText += "Zweiten";
         } else if (targetDay == 3) {
-            destinationText += "Third";
+            destinationText += "Letzten";
         }
-        destinationText += " Day%w";
+        destinationText += " Tages%w";
     }
 
     if (isSongOfTime) {
-        entry.msg = "Save and return to " + destinationText + "?\n%gYes\nNo\xC2";
+        entry.msg = "Speichern und zur " + destinationText + " zurückkehren?\n%gJa\nNein\xC2";
     } else { // Song of Double Time
-        entry.msg = "Time moves strangely...\nProceed to " + destinationText + "?\n%gYes\nNo\xC2";
+        entry.msg = "Die Zeit verhält sich seltsam...\nReise in die " + destinationText + "?\n%gJa\nNein\xC2";
     }
 
     CustomMessage::LoadCustomMessageIntoFont(entry);

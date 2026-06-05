@@ -11,7 +11,7 @@ extern "C" {
 
 void ApplySwampSpiderHouseHint(u16* textId, bool* loadFromMessageTable) {
     CustomMessage::Entry entry = {
-        .msg = "Make me...normal again...I'll give you %g{{item}}%w...Please...help me...\xE0",
+        .msg = "Mach mich... wieder normal... Ich gebe dir %g{{item}}%w... Bitte... hilf mir...\xE0",
     };
 
     CustomMessage::Replace(
@@ -25,7 +25,7 @@ void ApplySwampSpiderHouseHint(u16* textId, bool* loadFromMessageTable) {
 
 void ApplyOceanSpiderHouseHint(u16* textId, bool* loadFromMessageTable) {
     CustomMessage::Entry entry = {
-        .msg = "Huh? How'd I get up here... Why do I have %g{{item}}%w in my pocket...?\xE0",
+        .msg = "Huh? Wie bin ich hier hochgekommen... Warum habe ich %g{{item}}%w in meiner Tasche...?\xE0",
     };
 
     CustomMessage::Replace(&entry.msg, "{{item}}",

@@ -29,11 +29,11 @@ void EnTab_OnOpenShopText(u16* textId, bool* loadFromMessageTable) {
     auto entry = CustomMessage::LoadVanillaMessageTableEntry(*textId);
     entry.autoFormat = false;
 
-    entry.msg = "\x02\xC3{item1}\x01 {price1} Rupees\x11"
-                "\x02{item2}\x01 {price2} Rupees\x11"
-                "\x02Nothing";
+    entry.msg = "\x02\xC3{item1}\x01 {price1} Rubine\x11"
+                "\x02{item2}\x01 {price2} Rubine\x11"
+                "\x02Nichts";
 
-    std::string itemName1 = "Milk";
+    std::string itemName1 = "Milch";
     std::string itemPrice1 = "20";
     if (!milkPurchaseCheck.cycleObtained) {
         itemName1 = Rando::StaticData::GetItemName(riMilkPurchase, false, RC_MILK_BAR_PURCHASE_MILK);

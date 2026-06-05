@@ -87,11 +87,11 @@ void Rando::ActorBehavior::InitEnMinifrogBehavior() {
             (EnMinifrog*)Actor_FindNearby(gPlayState, &player->actor, ACTOR_EN_MINIFROG, ACTORCAT_NPC, 100.0f);
 
         auto entry = CustomMessage::LoadVanillaMessageTableEntry(*textId);
-        entry.msg = "Why, Don Gero! I'm not joining that choir unless someone finds my other hiding spot. "
-                    "Take this and don't follow me.";
+        entry.msg = "Hey, Don Gero! Wenn du mich noch ein zweites Mal finden kannst, werde ich dem Chor beitreten.\x10"
+                    "Viel Spa" "\x96 " "beim suchen! Nimm diese kleine Aufmerksamkeit.";
         if (enMinifrog != NULL && CHECK_WEEKEVENTREG(sIsFrogReturnedFlags[enMinifrog->frogIndex])) {
-            entry.msg = "Why, Don Gero! Since you found my other hiding spot, I'll join the choir. "
-                        "Take this and meet me in the mountains.";
+            entry.msg = "Hey, Don Gero! Da du mich jetzt schon zwei Mal gefunden hast, werde ich dem Chor beitreten.\x10"
+                        "Hier ist ein Geschenk von mir. Wir sehen uns in den Bergen.";
         }
         CustomMessage::LoadCustomMessageIntoFont(entry);
         *loadFromMessageTable = false;

@@ -23,7 +23,7 @@ void EnAkindonuts_ReplacePurchaseMessage(RandoCheckId randoCheckId, RandoInf ran
     }
 
     auto entry = CustomMessage::LoadVanillaMessageTableEntry(*textId);
-    entry.msg = "I'll sell you %g{{item}}%w for %r{{rupees}} Rupees%w!\xE0";
+    entry.msg = "Ich verkaufe dir %g{{item}}%w f" "\xAC" "r %r{{rupees}} Rubine%w!\xE0";
 
     CustomMessage::Replace(&entry.msg, "{{item}}",
                            Rando::StaticData::GetItemName(randoSaveCheck.randoItemId, true, randoCheckId));
@@ -36,7 +36,7 @@ void EnAkindonuts_ReplacePurchaseMessage(RandoCheckId randoCheckId, RandoInf ran
 void EnAkindonuts_ReplaceNotEligibleMessage(RandoInf randoInf, u16* textId, bool* loadFromMessageTable) {
     if (!Flags_GetRandoInf(randoInf)) {
         auto entry = CustomMessage::LoadVanillaMessageTableEntry(*textId);
-        entry.msg = "Oh, it seems I can't sell you that right now. Sorry for the trouble.\xE0";
+        entry.msg = "Oh, es scheint, als könnte ich dir das im Moment nicht verkaufen. Tut mir leid.\xE0";
         CustomMessage::LoadCustomMessageIntoFont(entry);
         *loadFromMessageTable = false;
     }
@@ -108,8 +108,8 @@ void Rando::ActorBehavior::InitEnAkindonutsBehavior() {
         }
 
         auto entry = CustomMessage::LoadVanillaMessageTableEntry(*textId);
-        entry.msg = "I sell %g{{item}} %wand %gMagic Beans %wto Deku Scrubs, but recently I've been thinking about "
-                    "relocating to a new area.\xE0";
+        entry.msg = "Ich verkaufe %g{{item}} %wund %gWundererbsen %wan Deku-Kerle,\x10" "aber vor Kurzem habe ich dar" "\xAC" "ber nachgedacht "
+                    "in eine neue Gegend umzuziehen.\xE0";
 
         CustomMessage::Replace(
             &entry.msg, "{{item}}",
@@ -200,7 +200,7 @@ void Rando::ActorBehavior::InitEnAkindonutsBehavior() {
     COND_ID_HOOK(OnOpenText, 0x1601, IS_RANDO, [](u16* textId, bool* loadFromMessageTable) {
         if (RANDO_SAVE_CHECKS[RC_GORON_VILLAGE_SCRUB_BOMB_BAG].shuffled) {
             auto entry = CustomMessage::LoadVanillaMessageTableEntry(*textId);
-            entry.msg = "What? You already bought that from me, Only one purchase per customer allowed!\xE0";
+            entry.msg = "Was? Das hast du mir doch schon abgekauft! Nur ein Kauf pro Kunde erlaubt!\xE0";
             CustomMessage::LoadCustomMessageIntoFont(entry);
             *loadFromMessageTable = false;
         }

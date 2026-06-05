@@ -46,7 +46,7 @@ void Rando::MiscBehavior::CheckQueue() {
                         auto& randoSaveCheck = RANDO_SAVE_CHECKS[CUSTOM_ITEM_PARAM];
                         RandoItemId randoItemId =
                             Rando::ConvertItem(randoSaveCheck.randoItemId, (RandoCheckId)CUSTOM_ITEM_PARAM);
-                        std::string prefix = "You found";
+                        std::string prefix = "Du erh""\x9A""ltst";
                         std::string message =
                             Rando::StaticData::GetItemName(randoItemId, true, (RandoCheckId)CUSTOM_ITEM_PARAM);
 
@@ -56,8 +56,8 @@ void Rando::MiscBehavior::CheckQueue() {
                         if (randoItemId == RI_TRIFORCE_PIECE) {
                             if (gSaveContext.save.shipSaveInfo.rando.foundTriforcePieces + 1 >=
                                 RANDO_SAVE_OPTIONS[RO_TRIFORCE_PIECES_REQUIRED]) {
-                                prefix = "You";
-                                message = "completed the Triforce";
+                                prefix = "Du";
+                                message = "hast das Triforce vervollst" "\x9A" "ndigt!";
                             }
                             randoItemId = RI_TRIFORCE_PIECE_PREVIOUS;
                         }

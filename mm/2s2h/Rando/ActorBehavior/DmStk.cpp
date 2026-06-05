@@ -25,11 +25,11 @@ void ApplyOathHint(u16* textId, bool* loadFromMessageTable) {
     }
 
     if (Rando::Logic::RemainsCount() < RANDO_SAVE_OPTIONS[RO_ACCESS_MOON_REMAINS_COUNT]) {
-        msg = "You think you can defeat me? The Giants are trapped and powerless to stop me. Even if they were free, "
-              "they couldn't save you.";
+        msg = "Glaubst du, du kannst mich besiegen? Die Giganten sind gefangen und machtlos. Selbst wenn sie frei wären,\x10"
+              "könnten sie dich nicht retten.";
     } else {
-        msg = "I can hear the Giants Melody echoing "
-              "%y{{location}}%w. But it's too late! They can't help you now!";
+        msg = "Ich kann die Giganten singen hören in "
+              "%y{{location}}%w. Doch jetzt ist es sowieso zu spät!";
     }
 
     RandoCheckId randoCheckId = Rando::FindItemPlacement(RI_SONG_OATH);

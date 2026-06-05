@@ -31,10 +31,10 @@ void RegisterSkipRosaSistersDance() {
                         .param = GID_HEART_PIECE,
                         .giveItem = [](Actor* actor, PlayState* play) {
                             if (CUSTOM_ITEM_FLAGS & CustomItem::GIVE_ITEM_CUTSCENE) {
-                                CustomMessage::SetActiveCustomMessage("You received a Piece of Heart!",
+                                CustomMessage::SetActiveCustomMessage("Du hast ein %rHerzteil%w erhalten!",
                                                                       { .textboxType = 2 });
                             } else {
-                                CustomMessage::StartTextbox("You received a Piece of Heart!\x1C\x02\x10",
+                                CustomMessage::StartTextbox("Du hast ein %rHerzteil%w erhalten!\x1C\x02\x10",
                                                             { .textboxType = 2 });
                             }
                             Item_Give(gPlayState, ITEM_HEART_PIECE);

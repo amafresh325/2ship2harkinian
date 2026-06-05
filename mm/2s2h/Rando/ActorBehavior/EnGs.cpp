@@ -16,11 +16,11 @@ extern "C" {
 #define SECOND_GS_MESSAGE 0x20C0
 
 std::vector<std::string> flavorText = {
-    "Good luck on your journey ...",
-    "I hope you find what you're looking for ...",
-    "... Evil is afoot",
-    "Beware the moon's gaze",
-    " .. It's dangerous to go alone",
+    "Viel Gl""\xAC""ck auf deiner Reise ...",
+    "Ich hoffe, du findest, wonach du suchst ...",
+    "... Das B""\xA8""se geht um",
+    "H""\xAC""te dich vor dem Blick des Mondes",
+    " .. Es ist gef""\x9A""hrlich, alleine zu gehen",
 };
 
 s32 GetNormalizedCost() {
@@ -92,7 +92,7 @@ void Rando::ActorBehavior::InitEnGsBehavior() {
             entry.autoFormat = false;
             auto& saveCheck = RANDO_SAVE_CHECKS[randoCheckId];
 
-            entry.msg = "They say %g{{item}}%w is hidden %y{{location}}%w.";
+            entry.msg = "Man sagt, %g{{item}}%w ist in %y{{location}}%w versteckt.";
 
             CustomMessage::Replace(&entry.msg, "{{item}}",
                                    Rando::StaticData::GetItemName(saveCheck.randoItemId, true, randoCheckId));
@@ -112,7 +112,7 @@ void Rando::ActorBehavior::InitEnGsBehavior() {
         }
 
         if (RANDO_SAVE_OPTIONS[RO_HINTS_PURCHASEABLE]) {
-            entry.msg += "Trade %r{{rupees}} Rupees%w for a hint?\x02\x11\xC2No\x11Yes";
+            entry.msg += "Tausche %r{{rupees}} Rubine%w gegen einen Hinweis?\x02\x11\xC2Nein\x11Ja";
             s32 cost = GetNormalizedCost();
             CustomMessage::Replace(&entry.msg, "{{rupees}}", std::to_string(cost));
 
@@ -135,13 +135,13 @@ void Rando::ActorBehavior::InitEnGsBehavior() {
 
                 RandoCheckId randoCheckId = GetRandomCheck(true);
                 if (gSaveContext.save.saveInfo.playerData.rupees < cost) {
-                    entry.msg = "Foolish... You don't have enough rupees...";
+                    entry.msg = "Töricht... Du hast nicht genug Rubine...";
                 } else if (randoCheckId == RC_UNKNOWN) {
-                    entry.msg = "I have no more hints for you...";
+                    entry.msg = "Ich habe keine Hinweise mehr für dich...";
                 } else {
                     RandoSaveCheck saveCheck = RANDO_SAVE_CHECKS[randoCheckId];
 
-                    entry.msg = "Wise choice... They say %g{{item}}%w is hidden %y{{location}}%w.";
+                    entry.msg = "Weise Wahl... Man sagt, %g{{item}}%w ist in %y{{location}}%w versteckt.";
 
                     CustomMessage::Replace(&entry.msg, "{{item}}",
                                            Rando::StaticData::GetItemName(saveCheck.randoItemId, true, randoCheckId));
@@ -152,7 +152,7 @@ void Rando::ActorBehavior::InitEnGsBehavior() {
                     cost *= 2;
                 }
             } else {
-                entry.msg = "Foolish... Come back later when you have more sense.";
+                entry.msg = "Töricht... Komm später wieder, wenn du mehr Verstand hast.";
             }
         } else {
             entry.msg = flavorText[Ship_Random(0, flavorText.size() - 1)];

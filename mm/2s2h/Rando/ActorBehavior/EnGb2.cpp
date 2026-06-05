@@ -48,12 +48,12 @@ void Rando::ActorBehavior::InitEnGb2Behavior() {
                                            true, RC_IKANA_CANYON_GHOST_HUT_PIECE_OF_HEART);
 
         auto entry = CustomMessage::LoadVanillaMessageTableEntry(*textId);
-        entry.msg = "If you are seeking the one who is\n";
-        entry.msg += "%rstronger%w than you are, you may find\n";
-        entry.msg += "%g{{itemName}}%w here...\n";
+        entry.msg = "Wenn du nach demjenigen suchst, der\n";
+        entry.msg += "%rstärker%w ist als du, findest du\n";
+        entry.msg += "%g{{itemName}}%w vielleicht hier...\n";
         entry.msg += "\x10";
-        entry.msg += "from a group of spirits plagued by\n";
-        entry.msg += "lingering regrets.\xE0";
+        entry.msg += "von einer Gruppe von Geistern, geplagt\n";
+        entry.msg += "von anhaltendem Bedauern.\xE0";
 
         CustomMessage::Replace(&entry.msg, "{{itemName}}", checkItemName);
         CustomMessage::LoadCustomMessageIntoFont(entry);

@@ -31,7 +31,7 @@ void Rando::ActorBehavior::InitEnScopenutsBehavior() {
     COND_ID_HOOK(OnOpenText, 0x1631, IS_RANDO, [](u16* textId, bool* loadFromMessageTable) {
         auto entry = CustomMessage::LoadVanillaMessageTableEntry(*textId);
         RandoItemId randoItemId = RANDO_SAVE_CHECKS[RC_TERMINA_FIELD_GROTTO_SCRUB].randoItemId;
-        entry.msg = "Please! I'll sell you %y{{itemName}}%w if you just keep this place a secret...\xE0";
+        entry.msg = "Bitte! Ich verkaufe dir %y{{itemName}}%w wenn du diesen Ort einfach als Geheimnis für dich beh" "\x9A" "ltst...\xE0";
 
         CustomMessage::Replace(&entry.msg, "{{itemName}}",
                                Rando::StaticData::GetItemName(randoItemId, true, RC_TERMINA_FIELD_GROTTO_SCRUB));

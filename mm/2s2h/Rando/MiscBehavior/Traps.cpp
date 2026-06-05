@@ -48,74 +48,74 @@ int RollTrapType() {
 
 // clang-format off
 std::vector<std::string> defaultTrapMessages = { 
-    "This item is available in the %bRando DLC%w.",
-    "This is what happens when %gCaladius%w is left unsupervised.",
-    "Oh no!",
-    "Uh oh!",
+    "Dieses Item ist im %bRando DLC%w verf" "\xAC" "gbar.",
+    "Das passiert, wenn %gAma-Fresh%w unbeaufsichtigt gelassen wird.",
+    "Oh n" "\xA8" "!",
+    "Oh oh!",
     "KEKW",
-    "We've been trying to reach you about your Horse's %gextended warranty%w.",
-    "Admit it, you wish this was %gGreg%w.",
-    "Error 404: Item Not Found",
-    "Get dunked on!",
-    "This %rTrap%w is brought to you by today's sponsor...\n%gRaid Shadow Legends%w!",
+    "Wir versuchen seit Langem, Sie bez" "\xAC" "glich der %gverl" "\x9A" "ngerten Garantie%w Ihres Pferdes zu erreichen.",
+    "Gib es zu, du w" "\xAC" "nschtest, das hier w" "\x9A" "re %gGreg%w.",
+    "Error 404: Item nicht gefunden",
+    "Da wurdest du eiskalt weggedunkt!",
+    "Diese %rFalle%w wird dir pr" "\x9A" "sentiert von unserem heutigen Sponsor...\n%gRaid Shadow Legends%w!",
 };
 
 std::vector<std::string> freezeTrapMessages = {
-    "%rOcarina of Time%w called, they want their %bIce Trap%w back.",
-    "Greetings from %bSnowhead%w! Wish you were here.",
-    "This item was too %bcool%w for you anyway.",
-    "Let me see your best %bKing Zora%w impersonation.",
-    "There's no business like %bSnow%w business!",
-    "How much does a polar bear weigh? Enough to break the %bice%w.",
-    "You found the %yTrifo%w... Wait, nevermind...",
-    "Quick Time Event! Don't die.",
+    "%rOcarina of Time%w hat angerufen, sie wollen ihre %bEis-Falle%w zur" "\xAC" "ck.",
+    "Viele Gr" "\xAC" "\x96" "e aus der %bBergsiedlung%w! Schade, dass du nicht hier bist.",
+    "Dieses Item war sowieso viel zu %bcool%w f" "\xAC" "r dich.",
+    "Zeig mir deine beste Nachahmung von %bK" "\xA8" "nig Zora%w.",
+    "Es gibt kein Gesch" "\x9A" "ft wie das %bSchnee%w-Gesch" "\x9A" "ft!",
+    "Wie viel wiegt ein Eisb" "\x9A" "r? Genug, um das %bEis%w zu brechen.",
+    "Du hast das %yTriforce%w gefu... Warte, vergiss es...",
+    "Quick-Time-Event! Nicht sterben.",
 };
 
 std::vector<std::string> blastTrapMessages = {
-    "Coming to you live from the %yThunderdome%w!",
-    "There was supposed to be an Earth shattering %yKaboom%w!",
-    "Pardon me while I %yburst%w.",
-    "This is not the greatest %yblast%w in the world, this is just a tribute.",
-    "Hey look, this %yitem%w is ticking!",
-    "This is sure to make %gPamela%w leave the house.",
-    "You found a %yDodongo Snack%w!",
+    "Wir berichten heute live aus dem %yThunderdome%w!",
+    "Eigentlich sollte es ein weltbewegendes %yKaboom%w geben!",
+    "Entschuldige mich bitte, w" "\x9A" "hrend ich %yplatze%w.",
+    "Das ist nicht der beste %yExplosionszauber%w der Welt, das ist nur eine Tribut-Zahlung.",
+    "Hey sieh mal, dieses %yItem%w tickt...",
+    "Das bringt %gPamela%w ganz sicher dazu, das Haus zu verlassen.",
+    "Du hast einen %yDodongo-Snack%w gefunden!",
 };
 
 std::vector<std::string> shockTrapMessages = {
-    "We're losing him!\n%gCLEAR%w",
-    "It's got what %gplants%w need.",
-    "On todays episode of Grey's Anatomy...",
-    "I'm giving it all I've got, captain!",
-    "Now simulating a CD in a Microwave.",
-    "Hang in there, for %gMeryl%w."
+    "Wir verlieren ihn!\n%ACHTUNG%w",
+    "Es enth" "\x9A" "lt, was %gPflanzen%w brauchen.",
+    "In der heutigen Folge von Dr. House...",
+    "Ich gebe alles, was ich kann, Captain!",
+    "Jetzt simulieren wir eine CD in einer Mikrowelle.",
+    "Halt durch, f" "\xAC" "r %gHerzog Onkled%w."
 };
 
 std::vector<std::string> jinxTrapMessages = {
-    "Looks like someone's got a case of the %bMondays%w. :( ",
-    "Your wrist hurts! The doctor says no more swords.",
+    "Sieht wohl so aus, als h" "\x9A" "tte da jemand die %bMontags-Depri%w. :( ",
+    "Dein Handgelenk tut weh! Der Arzt sagt: Keine Schwerter mehr.",
 };
 
 std::vector<std::string> walletTrapMessages = {
-    "Spare some %rchange%w?",
-    "%rBreaking News%w: the Moon hasn't crashed, but Termina's economy sure has."
+    "Hast du mal etwas %rKleingeld%w?",
+    "%rEilmeldung%w: Der Mond ist zwar nicht abgest" "\xAC" "rzt, aber Terminas Wirtschaft definitiv."
 };
 
 std::vector<std::string> enemyTrapMessages = {
-    "You made a new friend!",
+    "Du hast einen neuen Freund gefunden!",
     // Like Like Specific, will need to adjust if new enemies are added.
-    "Someone likes you! They %rLike Like%w you!",
-    "You don't need a shield anyway.",
-    "This item sucks.",
+    "Jemand mag dich! Er mag dich %rso richtig%w!",
+    "Du brauchst sowieso keinen Schild.",
+    "Dieses Item ist echt beschissen.",
 };
 
 std::vector<std::string> timeTrapMessages = {
-    "%yTime%w flashes before your eyes!",
-    "You have played the %ySun's Song%w!",
-    "The %rGoddess of Time%w smites you!",
-    "Spent an hour and a half admiring this %bfake item%w.",
-    "You found a great place to take a nap!",
-    "Break time! Not like the world is ending right?",
-    "I just need you to tell me how to get to the %ytime machine%w.",
+    "Die %yZeit%w zieht an deinen Augen vorbei!",
+    "Du hast die %yHymne der Sonne%w gespielt!",
+    "Die %rG" "\xA8" "ttin der Zeit%w zerschmettert dich!",
+    "Anderthalb Stunden damit verbracht, dieses %bfake Item%w zu bewundern.",
+    "Du hast den perfekten Ort f" "\xAC" "r ein Nickerchen gefunden!",
+    "Zeit f" "\xAC" "r eine Pause! Ist ja nicht so, als w" "\xAC" "rde gleich die Welt untergehen, oder?",
+    "Ich muss dir nur sagen, wie du zur %yZeitmaschine%w kommst.",
     "Mweep",
 };
 

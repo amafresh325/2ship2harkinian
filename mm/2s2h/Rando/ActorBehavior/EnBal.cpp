@@ -7,6 +7,12 @@ extern "C" {
 #include "overlays/actors/ovl_En_Bal/z_en_bal.h"
 void EnBal_SetupTalk(EnBal* enBal);
 }
+// Oben bei den Includes einfügen:
+namespace Rando {
+    namespace StaticData {
+        extern std::map<RandoItemId, std::string> TingleShopItemNames;
+    }
+}
 
 std::map<int16_t, std::vector<RandoCheckId>> tingleMap = {
     { SCENE_BACKTOWN, { RC_CLOCK_TOWN_NORTH_TINGLE_MAP_01, RC_CLOCK_TOWN_NORTH_TINGLE_MAP_02 } },
@@ -18,25 +24,39 @@ std::map<int16_t, std::vector<RandoCheckId>> tingleMap = {
     { SCENE_IKANA, { RC_IKANA_CANYON_TINGLE_MAP_01, RC_IKANA_CANYON_TINGLE_MAP_02 } }
 };
 
+// ...
+
 void OnOpenShopText(u16* textId, bool* loadFromMessageTable) {
     RandoCheckId randoCheckId1 = tingleMap[gPlayState->sceneId][0];
     RandoCheckId randoCheckId2 = tingleMap[gPlayState->sceneId][1];
 
+    auto randoSaveCheck1 = RANDO_SAVE_CHECKS[randoCheckId1];
+    auto randoSaveCheck2 = RANDO_SAVE_CHECKS[randoCheckId2];
+
     auto entry = CustomMessage::LoadVanillaMessageTableEntry(*textId);
     entry.autoFormat = false;
 
-    entry.msg = "\x02\xC3{item1}\x01 {price1} Rupees\x11"
-                "\x02{item2}\x01 {price2} Rupees\x11"
-                "\x02No thanks";
+    entry.msg = "\x02\xC3{item1}\x01 {price1} Rubine\x11"
+                "\x02{item2}\x01 {price2} Rubine\x11"
+                "\x02Nein danke";
 
-    CustomMessage::Replace(
-        &entry.msg, "{item1}",
-        Rando::StaticData::GetItemName(RANDO_SAVE_CHECKS[randoCheckId1].randoItemId, false, randoCheckId1));
-    CustomMessage::Replace(
-        &entry.msg, "{item2}",
-        Rando::StaticData::GetItemName(RANDO_SAVE_CHECKS[randoCheckId2].randoItemId, false, randoCheckId2));
-    CustomMessage::Replace(&entry.msg, "{price1}", std::to_string(RANDO_SAVE_CHECKS[randoCheckId1].price));
-    CustomMessage::Replace(&entry.msg, "{price2}", std::to_string(RANDO_SAVE_CHECKS[randoCheckId2].price));
+    // --- ITEM 1: Nutzt jetzt TingleShopItemNames ---
+    std::string shopName1 = "???";
+    if (Rando::StaticData::TingleShopItemNames.count(randoSaveCheck1.randoItemId)) {
+        shopName1 = Rando::StaticData::TingleShopItemNames.at(randoSaveCheck1.randoItemId);
+    }
+    CustomMessage::Replace(&entry.msg, "{item1}", shopName1);
+
+    // --- ITEM 2: Nutzt jetzt TingleShopItemNames ---
+    std::string shopName2 = "???";
+    if (Rando::StaticData::TingleShopItemNames.count(randoSaveCheck2.randoItemId)) {
+        shopName2 = Rando::StaticData::TingleShopItemNames.at(randoSaveCheck2.randoItemId);
+    }
+    CustomMessage::Replace(&entry.msg, "{item2}", shopName2);
+
+    CustomMessage::Replace(&entry.msg, "{price1}", std::to_string(randoSaveCheck1.price));
+    CustomMessage::Replace(&entry.msg, "{price2}", std::to_string(randoSaveCheck2.price));
+    
     CustomMessage::EnsureMessageEnd(&entry.msg);
     CustomMessage::LoadCustomMessageIntoFont(entry);
     *loadFromMessageTable = false;
@@ -44,7 +64,7 @@ void OnOpenShopText(u16* textId, bool* loadFromMessageTable) {
 
 void OnOpenCantGetText(u16* textId, bool* loadFromMessageTable) {
     auto entry = CustomMessage::LoadVanillaMessageTableEntry(*textId);
-    entry.msg = "I'm sorry, but it seems I cannot sell this to you now.";
+    entry.msg = "Es tut mir leid, aber es scheint, als k" "\xA8" "nnte ich dir das im Moment nicht verkaufen.";
     CustomMessage::LoadCustomMessageIntoFont(entry);
     *loadFromMessageTable = false;
 };

@@ -39,7 +39,7 @@ void OverrideSubJsText(u16* textId, bool* loadFromMessageTable) {
 
                     if (Rando::Logic::MoonMaskCount() < requiredMasks) {
                         entry.msg =
-                            "You need more masks to play... Come back when you have at least {{requiredMasks}}...";
+                            "Du brauchst mehr Masken, um zu spielen... Komm wieder, wenn du mindestens {{requiredMasks}} hast...";
                         entry.nextMessageID = 0x2216;
                         CustomMessage::Replace(&entry.msg, "{{requiredMasks}}", std::to_string(requiredMasks));
                     }
@@ -67,7 +67,7 @@ void OverrideSubJsText(u16* textId, bool* loadFromMessageTable) {
                             break;
                     }
                     if (questItem != QUEST_17 && !CHECK_QUEST_ITEM(questItem)) {
-                        entry.msg = "You need to find {{item}} before you can play...";
+                        entry.msg = "Du musst {{item}} finden, bevor du spielen kannst...";
                         entry.nextMessageID = 0x2216;
                         CustomMessage::Replace(&entry.msg, "{{item}}", Rando::StaticData::GetItemName(itemId));
                     }
@@ -75,13 +75,13 @@ void OverrideSubJsText(u16* textId, bool* loadFromMessageTable) {
                 }
                 case RO_ACCESS_TRIALS_FORMS:
                     if (jsType == 1 && !HAS_ITEM(ITEM_MASK_DEKU)) {
-                        entry.msg = "You need to find the Deku Mask before you can play...";
+                        entry.msg = "Du musst die Deku-Schale finden, bevor du spielen kannst...";
                         entry.nextMessageID = 0x2216;
                     } else if (jsType == 2 && !HAS_ITEM(ITEM_MASK_GORON)) {
-                        entry.msg = "You need to find the Goron Mask before you can play...";
+                        entry.msg = "Du musst die Goronen-Haut finden, bevor du spielen kannst...";
                         entry.nextMessageID = 0x2216;
                     } else if (jsType == 3 && !HAS_ITEM(ITEM_MASK_ZORA)) {
-                        entry.msg = "You need to find the Zora Mask before you can play...";
+                        entry.msg = "Du musst die Zora-Schuppen finden, bevor du spielen kannst...";
                         entry.nextMessageID = 0x2216;
                     }
                     break;
@@ -111,14 +111,14 @@ void OverrideMainJsText(u16* textId, bool* loadFromMessageTable) {
         case 0x21FC: {
             if (!RANDO_SAVE_CHECKS[RC_MOON_FIERCE_DEITY_MASK].cycleObtained && Rando::Logic::MoonMaskCount() >= 20) {
                 RANDO_SAVE_CHECKS[RC_MOON_FIERCE_DEITY_MASK].eligible = true;
-                entry.msg = "You... You seem strong... I have a gift for you...";
+                entry.msg = "Du... Du scheinst stark zu sein... Ich habe ein Geschenk für dich...";
                 entry.nextMessageID = 0x21FD;
                 override = true;
             }
 
             if (Rando::Logic::MoonMaskCount() < RANDO_SAVE_OPTIONS[RO_ACCESS_MAJORA_MASKS_COUNT] ||
                 Rando::Logic::RemainsCount() < RANDO_SAVE_OPTIONS[RO_ACCESS_MAJORA_REMAINS_COUNT]) {
-                entry.msg = "You are not strong enough to play with me...";
+                entry.msg = "Du bist nicht stark genug, um mit mir zu spielen...";
                 entry.nextMessageID = 0x21FD;
                 override = true;
             }

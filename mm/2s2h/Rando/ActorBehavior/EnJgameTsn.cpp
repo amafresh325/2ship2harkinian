@@ -29,11 +29,11 @@ void Rando::ActorBehavior::InitEnJgameTsnBehavior() {
 
         auto entry = CustomMessage::LoadVanillaMessageTableEntry(*textId);
         entry.msg =
-            "Want to try my %rjumping game%w for %p20 Rupees%w? Win, and I'll give you %r{{itemName}}%w!\x19\xA8";
+            "Willst du mein %rSpringspiel%w für %p20 Rubine%w versuchen? Gewinne, und ich gebe dir...\x10%r{{itemName}}%w!\x19\xA8";
         // The same-cycle repeat reward is a purple Rupee
         CustomMessage::Replace(&entry.msg, "{{itemName}}",
                                randoSaveCheck.cycleObtained
-                                   ? "50 Rupees"
+                                   ? "50 Rubine"
                                    : Rando::StaticData::GetItemName(randoSaveCheck.randoItemId, true,
                                                                     RC_GREAT_BAY_COAST_FISHERMAN_MINIGAME));
 

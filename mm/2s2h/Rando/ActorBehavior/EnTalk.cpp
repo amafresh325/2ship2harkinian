@@ -19,13 +19,13 @@ void ApplyRemainsHint(u16* textId, bool* loadFromMessageTable) {
     RandoItemId randoItemId = RI_NONE;
 
     if (remainsHintIndex == 0) {
-        msg = "        Witcher Wanted:\n"
-              "These monsters are tormenting the "
-              "local townfolk, will pay good money "
-              "for their remains.";
+        msg = "        Hexer gesucht:\n"
+              "Diese Monster terrorisieren die "
+              "lokalen Dorfbewohner. Zahle gutes Geld "
+              "für ihre Kadaver.";
     } else {
         msg = "         %g{{boss}}%w:\n"
-              "Last seen %y{{location}}%w.";
+              "Zuletzt gesehen in der Nähe von %y{{location}}%w.";
 
         switch (remainsHintIndex) {
             case 1:

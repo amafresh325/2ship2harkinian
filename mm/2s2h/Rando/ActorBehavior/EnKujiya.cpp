@@ -19,8 +19,8 @@ void Rando::ActorBehavior::InitEnKujiyaBehavior() {
 
     COND_ID_HOOK(OnOpenText, 0x2b5c, IS_RANDO, [](u16* textId, bool* loadFromMessageTable) {
         auto entry = CustomMessage::LoadVanillaMessageTableEntry(*textId);
-        entry.msg = "Step right up! For a measly %p10 Rupees%w, your dreams could come true!\x11\x13\x12";
-        entry.msg += "Guess all three numbers to win %p{{itemName}}%w!\x19";
+        entry.msg = "Immer hereinspaziert! Für mickrige %p10 Rubine%w k""\xA8""nnten deine Träume wahr werden!\x11\x13\x12";
+        entry.msg += "Errate alle drei Zahlen, um...\x10%p{{itemName}}%w zu gewinnen!\x19";
         RandoItemId randoItemId = RANDO_SAVE_CHECKS[RC_CLOCK_TOWN_WEST_LOTTERY].randoItemId;
         CustomMessage::Replace(&entry.msg, "{{itemName}}",
                                Rando::StaticData::GetItemName(randoItemId, true, RC_CLOCK_TOWN_WEST_LOTTERY));
@@ -31,7 +31,7 @@ void Rando::ActorBehavior::InitEnKujiyaBehavior() {
 
     COND_ID_HOOK(OnOpenText, 0x2b66, IS_RANDO, [](u16* textId, bool* loadFromMessageTable) {
         auto entry = CustomMessage::LoadVanillaMessageTableEntry(*textId);
-        entry.msg = "Congratulations! You win the jackpot: %p{{itemName}}%w!\x19";
+        entry.msg = "Herzlichen Gl""\xAC""ckwunsch! Du gewinst den Jackpot: %p{{itemName}}%w!\x19";
         RandoItemId randoItemId = RANDO_SAVE_CHECKS[RC_CLOCK_TOWN_WEST_LOTTERY].randoItemId;
         CustomMessage::Replace(&entry.msg, "{{itemName}}",
                                Rando::StaticData::GetItemName(randoItemId, true, RC_CLOCK_TOWN_WEST_LOTTERY));

@@ -130,12 +130,12 @@ void Rando::ActorBehavior::InitEnGoBehavior() {
     COND_ID_HOOK(OnOpenText, 0x0C81, IS_RANDO, [](u16* textId, bool* loadFromMessageTable) {
         auto entry = CustomMessage::LoadVanillaMessageTableEntry(*textId);
         Audio_PlaySfx(NA_SE_EN_GOLON_WAKE_UP); // Original script plays this as part of the text.
-        entry.msg = "Want a %rPowder Keg%w?\n";
-        entry.msg += "The Goron Elder said I can't sell my\n";
-        entry.msg += "Powder Kegs to anyone new,\n";
+        entry.msg = "Willst du ein %rPulverfass%w?\n";
+        entry.msg += "Der Goronen-Oberhaupt sagte, ich darf\n";
+        entry.msg += "keine Pulverfässer an Neue verkaufen,\n";
         entry.msg += "\x12";
-        entry.msg += "but I can give you one to\n";
-        entry.msg += "blow up the boulder near the track.\x19";
+        entry.msg += "aber ich kann dir eines geben, um den\n";
+        entry.msg += "Felsen nahe der Rennbahn zu sprengen.\x19";
 
         CustomMessage::LoadCustomMessageIntoFont(entry);
         *loadFromMessageTable = false;
@@ -144,12 +144,12 @@ void Rando::ActorBehavior::InitEnGoBehavior() {
     COND_ID_HOOK(OnOpenText, 0x0C83, IS_RANDO, [](u16* textId, bool* loadFromMessageTable) {
         auto entry = CustomMessage::LoadVanillaMessageTableEntry(*textId);
         Audio_PlaySfx(NA_SE_EN_GOLON_WAKE_UP); // Original script plays this as part of the text.
-        entry.msg = "If you can %rdestroy%w the boulder\n";
-        entry.msg += "that blocks the entrance to the\n";
-        entry.msg += "%rGoron Racetrack%w near here ...\n";
+        entry.msg = "Wenn du den Felsen %rzerst""\xA8""ren%w kannst\n";
+        entry.msg += "der den Eingang zur %rGoronen-Rennbahn%w\n";
+        entry.msg += "hier in der Nähe blockiert...\n";
         entry.msg += "\x12";
-        entry.msg += "using the %rPowder Keg%w I'm about\n";
-        entry.msg += "to give you, then I'll give you\n";
+        entry.msg += "mit dem %rPulverfass%w, das ich dir\n";
+        entry.msg += "gleich gebe, dann gebe ich dir\n";
         entry.msg += "%g{randoItem}%w.";
         entry.msg += "\x19";
 
@@ -165,10 +165,10 @@ void Rando::ActorBehavior::InitEnGoBehavior() {
 
         auto entry = CustomMessage::LoadVanillaMessageTableEntry(*textId);
         Audio_PlaySfx(NA_SE_EN_GOLON_VOICE_EATFULL); // Original script plays this as part of the text.
-        entry.msg = "I heard you cleared the boulder\n";
-        entry.msg += "near the racetrack! Here's the\n";
-        entry.msg += "reward the Elder set aside for \n";
-        entry.msg += "anyone who could do it.";
+        entry.msg = "Ich habe geh""\xA8""rt, du hast den Felsen\n";
+        entry.msg += "nahe der Rennbahn beseitigt! Hier ist\n";
+        entry.msg += "die Belohnung, die der Oberhaupt für\n";
+        entry.msg += "jeden bestimmt hat, der es schafft.";
 
         CustomMessage::EnsureMessageEnd(&entry.msg);
         CustomMessage::LoadCustomMessageIntoFont(entry);
@@ -181,8 +181,8 @@ void Rando::ActorBehavior::InitEnGoBehavior() {
 
             auto entry = CustomMessage::LoadVanillaMessageTableEntry(*textId);
             Audio_PlaySfx(NA_SE_EN_GOLON_VOICE_GENERAL); // Original script plays this as part of the text.
-            entry.msg = "Come back if you're interested in\n";
-            entry.msg += "my Powder Kegs.";
+            entry.msg = "Komm zurück, wenn du Interesse an\n";
+            entry.msg += "meinen Pulverfässern hast.";
 
             CustomMessage::EnsureMessageEnd(&entry.msg);
             CustomMessage::LoadCustomMessageIntoFont(entry);
@@ -194,10 +194,10 @@ void Rando::ActorBehavior::InitEnGoBehavior() {
         if (!HAS_ITEM(ITEM_POWDER_KEG)) {
             auto entry = CustomMessage::LoadVanillaMessageTableEntry(*textId);
             Audio_PlaySfx(NA_SE_EN_GOLON_VOICE_GENERAL); // Original script plays this as part of the text.
-            entry.msg = "Sorry, but the Goron Elder revoked\n";
-            entry.msg += "my ability to certify you to carry\n";
-            entry.msg += "my Powder Kegs. You'll have to find\n";
-            entry.msg += "one somewhere else first, goro.";
+            entry.msg = "Tut mir leid, aber der Goronen-Oberhaupt\n";
+            entry.msg += "hat mir die Erlaubnis entzogen, dich f""\xAB""r\n";
+            entry.msg += "meine Pulverf""\x9A""sser zu zertifizieren. Du\n";
+            entry.msg += "musst erst woanders eins finden, goro.";
 
             CustomMessage::EnsureMessageEnd(&entry.msg);
             CustomMessage::LoadCustomMessageIntoFont(entry);

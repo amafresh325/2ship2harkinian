@@ -47,8 +47,8 @@ void Rando::ActorBehavior::InitEnKgyBehavior() {
 
         RandoSaveCheck& randoRazorSwordSaveCheck = RANDO_SAVE_CHECKS[RC_MOUNTAIN_VILLAGE_SMITHY_RAZOR_SWORD];
         if (!randoRazorSwordSaveCheck.cycleObtained) {
-            entry.msg = "\nIf you want %y{itemName}%w, it will cost you %p100 Rupees%w.\n\x10";
-            entry.msg += "So, do we have a deal?\n\xC2%gI'll buy it\nNo thanks\xBF";
+            entry.msg = "\nWenn du %y{itemName}%w willst, kostet dich das %p100 Rubine%w.\n\x10";
+            entry.msg += "Haben wir also ein Geschäft?\n\xC2%gIch kaufe es\nNein danke\xBF";
             CustomMessage::Replace(&entry.msg, "{itemName}",
                                    Rando::StaticData::GetItemName(randoRazorSwordSaveCheck.randoItemId, true,
                                                                   RC_MOUNTAIN_VILLAGE_SMITHY_RAZOR_SWORD));
@@ -61,14 +61,14 @@ void Rando::ActorBehavior::InitEnKgyBehavior() {
     // "With gold dust I can forge the strongest of swords"
     COND_ID_HOOK(OnOpenText, 0xc3d, IS_RANDO, [](u16* textId, bool* loadFromMessageTable) {
         auto entry = CustomMessage::LoadVanillaMessageTableEntry(*textId);
-        std::string itemName = "40 Rupees";
+        std::string itemName = "40 Rubine";
 
         if (!RANDO_SAVE_CHECKS[RC_MOUNTAIN_VILLAGE_SMITHY_GILDED_SWORD].eligible) {
             itemName =
                 Rando::StaticData::GetItemName(RANDO_SAVE_CHECKS[RC_MOUNTAIN_VILLAGE_SMITHY_GILDED_SWORD].randoItemId,
                                                true, RC_MOUNTAIN_VILLAGE_SMITHY_GILDED_SWORD);
         }
-        entry.msg = "Want to know a secret? If you bring me some gold dust, I can offer you %r{itemName}%w.\xE0";
+        entry.msg = "Willst du ein Geheimnis erfahren? Wenn du mir etwas Goldstaub bringst,\x10kann ich dir %r{itemName}%w anbieten.\xE0";
         CustomMessage::Replace(&entry.msg, "{itemName}", itemName);
 
         CustomMessage::LoadCustomMessageIntoFont(entry);
@@ -78,7 +78,7 @@ void Rando::ActorBehavior::InitEnKgyBehavior() {
     // "Reforge your sword?"
     COND_ID_HOOK(OnOpenText, 0xc3e, IS_RANDO, [](u16* textId, bool* loadFromMessageTable) {
         auto entry = CustomMessage::LoadVanillaMessageTableEntry(*textId);
-        entry.msg = "Back for more?\n\xC2%gYes\nNo";
+        entry.msg = "Wieder da für mehr?\n\xC2%gJa\nNein";
 
         CustomMessage::LoadCustomMessageIntoFont(entry);
         *loadFromMessageTable = false;
@@ -87,7 +87,7 @@ void Rando::ActorBehavior::InitEnKgyBehavior() {
     // "Come back tomorrow morning"
     COND_ID_HOOK(OnOpenText, 0xc42, IS_RANDO, [](u16* textId, bool* loadFromMessageTable) {
         auto entry = CustomMessage::LoadVanillaMessageTableEntry(*textId);
-        entry.msg = "Thanks for your business.\x19";
+        entry.msg = "Danke für das Geschäft.\x19";
 
         CustomMessage::LoadCustomMessageIntoFont(entry);
         *loadFromMessageTable = false;
@@ -96,7 +96,7 @@ void Rando::ActorBehavior::InitEnKgyBehavior() {
     // "Your sword has already been reforged! Unless..."
     COND_ID_HOOK(OnOpenText, 0xc45, IS_RANDO, [](u16* textId, bool* loadFromMessageTable) {
         auto entry = CustomMessage::LoadVanillaMessageTableEntry(*textId);
-        entry.msg = "Did you bring the %rgold dust%w?\x19";
+        entry.msg = "Hast du den %rGoldstaub%w mitgebracht?\x19";
 
         CustomMessage::LoadCustomMessageIntoFont(entry);
         *loadFromMessageTable = false;
@@ -105,7 +105,7 @@ void Rando::ActorBehavior::InitEnKgyBehavior() {
     // "We can use it to reforge your sword"
     COND_ID_HOOK(OnOpenText, 0xc46, IS_RANDO, [](u16* textId, bool* loadFromMessageTable) {
         auto entry = CustomMessage::LoadVanillaMessageTableEntry(*textId);
-        entry.msg = "That's it, alright. I'll just take that off your hands and give you this. Don't tell anyone!\x19";
+        entry.msg = "Das ist er, alles klar. Ich nehme dir das mal ab und gebe dir das hier. Erzähl es niemandem!\x19";
 
         CustomMessage::LoadCustomMessageIntoFont(entry);
         *loadFromMessageTable = false;
@@ -114,7 +114,7 @@ void Rando::ActorBehavior::InitEnKgyBehavior() {
     // "Gold dust is the prize for winning the Goron race in spring?"
     COND_ID_HOOK(OnOpenText, 0xc49, IS_RANDO, [](u16* textId, bool* loadFromMessageTable) {
         auto entry = CustomMessage::LoadVanillaMessageTableEntry(*textId);
-        entry.msg = "Huh? You say that gold dust can be found %r{location}%w?\x19";
+        entry.msg = "Höö? Du sagst, dass Goldstaub bei %r{location}%w zu finden ist?\x19";
         RandoCheckId randoCheckId = Rando::FindItemPlacement(RI_BOTTLE_GOLD_DUST);
         CustomMessage::Replace(&entry.msg, "{location}",
                                Rando::StaticData::GetLocationNameForHint(randoCheckId, false));
@@ -126,8 +126,8 @@ void Rando::ActorBehavior::InitEnKgyBehavior() {
     // "Gold dust happens to be first prize at the racetrack"
     COND_ID_HOOK(OnOpenText, 0xc4b, IS_RANDO, [](u16* textId, bool* loadFromMessageTable) {
         auto entry = CustomMessage::LoadVanillaMessageTableEntry(*textId);
-        entry.msg = "Gold dust can be found %p{location}%w.\x10";
-        entry.msg += "Bring me that, and my %r{itemName}%w is all yours.\xE0";
+        entry.msg = "Goldstaub ist bei %p{location}%w zu finden.\x10";
+        entry.msg += "Bring mir das, und mein %r{itemName}%w gehört ganz dir.\xE0";
         RandoCheckId randoCheckId = Rando::FindItemPlacement(RI_BOTTLE_GOLD_DUST);
         CustomMessage::Replace(
             &entry.msg, "{itemName}",
@@ -142,7 +142,7 @@ void Rando::ActorBehavior::InitEnKgyBehavior() {
     // "Your sword is already as strong as I can make it!"
     COND_ID_HOOK(OnOpenText, 0xc4c, IS_RANDO, [](u16* textId, bool* loadFromMessageTable) {
         auto entry = CustomMessage::LoadVanillaMessageTableEntry(*textId);
-        entry.msg = "Hey, what is this? I'm not made of Randomizer Checks!\x19";
+        entry.msg = "Hey, was ist das? Ich bestehe doch nicht aus Randomizer-Checks!\x19";
 
         CustomMessage::LoadCustomMessageIntoFont(entry);
         *loadFromMessageTable = false;

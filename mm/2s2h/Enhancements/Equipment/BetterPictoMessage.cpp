@@ -22,30 +22,30 @@ void RegisterBetterPictoMessage() {
 
         std::vector<std::string> actorsInPicture;
         if (Snap_CheckFlag(PICTO_VALID_IN_SWAMP))
-            target = "the Swamp";
+            target = "vom Sumpf";
         if (Snap_CheckFlag(PICTO_VALID_MONKEY))
-            target = "a Monkey";
+            target = "von einem Affen";
         if (Snap_CheckFlag(PICTO_VALID_BIG_OCTO))
-            target = "a Big Octo";
+            target = "von einem Oktalus";
         if (Snap_CheckFlag(PICTO_VALID_LULU_HEAD) && Snap_CheckFlag(PICTO_VALID_LULU_RIGHT_ARM) &&
             Snap_CheckFlag(PICTO_VALID_LULU_LEFT_ARM)) {
-            target = "Lulu";
+            target = "von Lulu";
         }
         if (Snap_CheckFlag(PICTO_VALID_SCARECROW))
-            target = "a Scarecrow";
+            target = "von der Vogelscheuche";
         if (Snap_CheckFlag(PICTO_VALID_TINGLE))
-            target = "Tingle";
+            target = "von Tingle";
         if (Snap_CheckFlag(PICTO_VALID_PIRATE_GOOD))
-            target = "a Pirate";
+            target = "von einer Piratin";
         if (Snap_CheckFlag(PICTO_VALID_DEKU_KING))
-            target = "the Deku King";
+            target = "von dem Deku-K\xA8""nig";
 
         if (target == "") {
             return;
         }
 
         auto entry = CustomMessage::LoadVanillaMessageTableEntry(*textId);
-        entry.msg = "Keep this %rpicture of {{target}}%w?%g\n\xC2Yes\nNo";
+        entry.msg = "Das Bild %r{{target}}%w behalten?%g\n\xC2Ja\nNein";
 
         CustomMessage::Replace(&entry.msg, "{{target}}", target);
 

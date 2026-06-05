@@ -85,21 +85,21 @@ void Message_LoadPluralRupeesNES(PlayState* play, s16* decodedBufPos, s32* offse
     o += FONT_CHAR_TEX_SIZE;
     msgCtx->decodedBuffer.schar[p] = 'u';
     p++;
-    Font_LoadCharNES(play, 'p', o);
+    Font_LoadCharNES(play, 'b', o);
     o += FONT_CHAR_TEX_SIZE;
-    msgCtx->decodedBuffer.schar[p] = 'p';
+    msgCtx->decodedBuffer.schar[p] = 'b';
+    p++;
+    Font_LoadCharNES(play, 'i', o);
+    o += FONT_CHAR_TEX_SIZE;
+    msgCtx->decodedBuffer.schar[p] = 'i';
+    p++;
+    Font_LoadCharNES(play, 'n', o);
+    o += FONT_CHAR_TEX_SIZE;
+    msgCtx->decodedBuffer.schar[p] = 'n';
     p++;
     Font_LoadCharNES(play, 'e', o);
     o += FONT_CHAR_TEX_SIZE;
     msgCtx->decodedBuffer.schar[p] = 'e';
-    p++;
-    Font_LoadCharNES(play, 'e', o);
-    o += FONT_CHAR_TEX_SIZE;
-    msgCtx->decodedBuffer.schar[p] = 'e';
-    p++;
-    Font_LoadCharNES(play, 's', o);
-    o += FONT_CHAR_TEX_SIZE;
-    msgCtx->decodedBuffer.schar[p] = 's';
 
     f += 16.0f * msgCtx->textCharScale * 6.0f;
     *decodedBufPos = p;
@@ -107,7 +107,7 @@ void Message_LoadPluralRupeesNES(PlayState* play, s16* decodedBufPos, s32* offse
     *arg3 = f;
 }
 
-#define RUPEES_STR_EN "Rupee(s)"
+#define RUPEES_STR_EN "Rubin(s)"
 #define RUPEES_STR_DE "Rubin(e)"
 #define RUPEES_STR_FR "Rubis"
 #define RUPEES_STR_SPA "Rupia(s)"
@@ -166,23 +166,23 @@ void Message_LoadRupeesNES(PlayState* play, s16* decodedBufPos, s32* offset, f32
     o += FONT_CHAR_TEX_SIZE;
     msgCtx->decodedBuffer.schar[p] = 'u';
     p++;
-    Font_LoadCharNES(play, 'p', o);
+    Font_LoadCharNES(play, 'b', o);
     o += FONT_CHAR_TEX_SIZE;
-    msgCtx->decodedBuffer.schar[p] = 'p';
+    msgCtx->decodedBuffer.schar[p] = 'b';
     p++;
-    Font_LoadCharNES(play, 'e', o);
+    Font_LoadCharNES(play, 'i', o);
     o += FONT_CHAR_TEX_SIZE;
-    msgCtx->decodedBuffer.schar[p] = 'e';
+    msgCtx->decodedBuffer.schar[p] = 'i';
     p++;
-    Font_LoadCharNES(play, 'e', o);
+    Font_LoadCharNES(play, 'n', o);
     o += FONT_CHAR_TEX_SIZE;
-    msgCtx->decodedBuffer.schar[p] = 'e';
+    msgCtx->decodedBuffer.schar[p] = 'n';
 
     if (singular != 1) {
         p++;
-        Font_LoadCharNES(play, 's', o);
+        Font_LoadCharNES(play, 'e', o);
         o += FONT_CHAR_TEX_SIZE;
-        msgCtx->decodedBuffer.schar[p] = 's';
+        msgCtx->decodedBuffer.schar[p] = 'e';
         f += 16.0f * msgCtx->textCharScale * 6.0f;
     } else {
         f += 16.0f * msgCtx->textCharScale * 5.0f;
@@ -245,19 +245,19 @@ void Message_LoadTimeNES(PlayState* play, u8 curChar, s32* offset, f32* arg3, s1
     *arg3 = f;
 }
 
-#define GREAT_BAY_COAST_STR "Great Bay Coast"
-#define ZORA_CAPE_STR "Zora Cape"
-#define SNOWHEAD_STR "Snowhead"
-#define MOUNTAIN_VILLAGE_STR "Mountain Village"
-#define CLOCK_TOWN_STR "Clock Town"
-#define MILK_ROAD_STR "Milk Road"
-#define WOODFALL_STR "Woodfall"
-#define SOUTHERN_SWAMP_STR "Southern Swamp"
+#define GREAT_BAY_COAST_STR "Sch\x9A" "delk\xAC" "ste"
+#define ZORA_CAPE_STR "Kap Zora"
+#define SNOWHEAD_STR "Pic Hibernia"
+#define MOUNTAIN_VILLAGE_STR "Bergsiedlung"
+#define CLOCK_TOWN_STR "Unruh-Stadt"
+#define MILK_ROAD_STR "Milchstra\x96" "e"
+#define WOODFALL_STR "D\x9A" "mmerwald"
+#define SOUTHERN_SWAMP_STR "S\xAC" "mpfe des Vergessens"
 #define IKANA_CANYON_STR "Ikana Canyon"
-#define STONE_TOWER_STR "Stone Tower"
-#define ENTRANCE_STR "Entrance"
+#define STONE_TOWER_STR "Felsenturm"
+#define ENTRANCE_STR "Eingang"
 
-char sOwlWarpTextENG[OWL_WARP_MAX][16] = {
+char sOwlWarpTextENG[OWL_WARP_MAX][24] = {
     GREAT_BAY_COAST_STR,  // OWL_WARP_GREAT_BAY_COAST
     ZORA_CAPE_STR,        // OWL_WARP_ZORA_CAPE
     SNOWHEAD_STR,         // OWL_WARP_SNOWHEAD
@@ -1385,27 +1385,27 @@ void Message_DecodeNES(PlayState* play) {
                  1) ||
                 (gSaveContext.save.saveInfo.inventory.strayFairies[(void)0, gSaveContext.dungeonSceneSharedIndex] ==
                  21)) {
-                Message_LoadCharNES(play, 's', &charTexIndex, &spA4, decodedBufPos);
+                Message_LoadCharNES(play, '!', &charTexIndex, &spA4, decodedBufPos);
                 decodedBufPos++;
-                Message_LoadCharNES(play, 't', &charTexIndex, &spA4, decodedBufPos);
+                Message_LoadCharNES(play, ' ', &charTexIndex, &spA4, decodedBufPos);
             } else if ((gSaveContext.save.saveInfo.inventory
                             .strayFairies[(void)0, gSaveContext.dungeonSceneSharedIndex] == 2) ||
                        (gSaveContext.save.saveInfo.inventory
                             .strayFairies[(void)0, gSaveContext.dungeonSceneSharedIndex] == 22)) {
-                Message_LoadCharNES(play, 'n', &charTexIndex, &spA4, decodedBufPos);
+                Message_LoadCharNES(play, '!', &charTexIndex, &spA4, decodedBufPos);
                 decodedBufPos++;
-                Message_LoadCharNES(play, 'd', &charTexIndex, &spA4, decodedBufPos);
+                Message_LoadCharNES(play, ' ', &charTexIndex, &spA4, decodedBufPos);
             } else if ((gSaveContext.save.saveInfo.inventory
                             .strayFairies[(void)0, gSaveContext.dungeonSceneSharedIndex] == 3) ||
                        (gSaveContext.save.saveInfo.inventory
                             .strayFairies[(void)0, gSaveContext.dungeonSceneSharedIndex] == 23)) {
-                Message_LoadCharNES(play, 'r', &charTexIndex, &spA4, decodedBufPos);
+                Message_LoadCharNES(play, '!', &charTexIndex, &spA4, decodedBufPos);
                 decodedBufPos++;
-                Message_LoadCharNES(play, 'd', &charTexIndex, &spA4, decodedBufPos);
+                Message_LoadCharNES(play, ' ', &charTexIndex, &spA4, decodedBufPos);
             } else {
-                Message_LoadCharNES(play, 't', &charTexIndex, &spA4, decodedBufPos);
+                Message_LoadCharNES(play, '!', &charTexIndex, &spA4, decodedBufPos);
                 decodedBufPos++;
-                Message_LoadCharNES(play, 'h', &charTexIndex, &spA4, decodedBufPos);
+                Message_LoadCharNES(play, ' ', &charTexIndex, &spA4, decodedBufPos);
             }
         } else if (curChar == MESSAGE_TOKENS) {
             digits[0] = digits[1] = 0;
@@ -1433,23 +1433,23 @@ void Message_DecodeNES(PlayState* play) {
 
             if ((Inventory_GetSkullTokenCount(play->sceneId) == 1) ||
                 (Inventory_GetSkullTokenCount(play->sceneId) == 21)) {
-                Message_LoadCharNES(play, 's', &charTexIndex, &spA4, decodedBufPos);
+                Message_LoadCharNES(play, '!', &charTexIndex, &spA4, decodedBufPos);
                 decodedBufPos++;
-                Message_LoadCharNES(play, 't', &charTexIndex, &spA4, decodedBufPos);
+                Message_LoadCharNES(play, ' ', &charTexIndex, &spA4, decodedBufPos);
             } else if ((Inventory_GetSkullTokenCount(play->sceneId) == 2) ||
                        (Inventory_GetSkullTokenCount(play->sceneId) == 22)) {
-                Message_LoadCharNES(play, 'n', &charTexIndex, &spA4, decodedBufPos);
+                Message_LoadCharNES(play, '!', &charTexIndex, &spA4, decodedBufPos);
                 decodedBufPos++;
-                Message_LoadCharNES(play, 'd', &charTexIndex, &spA4, decodedBufPos);
+                Message_LoadCharNES(play, ' ', &charTexIndex, &spA4, decodedBufPos);
             } else if ((Inventory_GetSkullTokenCount(play->sceneId) == 3) ||
                        (Inventory_GetSkullTokenCount(play->sceneId) == 23)) {
-                Message_LoadCharNES(play, 'r', &charTexIndex, &spA4, decodedBufPos);
+                Message_LoadCharNES(play, '!', &charTexIndex, &spA4, decodedBufPos);
                 decodedBufPos++;
-                Message_LoadCharNES(play, 'd', &charTexIndex, &spA4, decodedBufPos);
+                Message_LoadCharNES(play, ' ', &charTexIndex, &spA4, decodedBufPos);
             } else {
-                Message_LoadCharNES(play, 't', &charTexIndex, &spA4, decodedBufPos);
+                Message_LoadCharNES(play, '!', &charTexIndex, &spA4, decodedBufPos);
                 decodedBufPos++;
-                Message_LoadCharNES(play, 'h', &charTexIndex, &spA4, decodedBufPos);
+                Message_LoadCharNES(play, ' ', &charTexIndex, &spA4, decodedBufPos);
             }
         } else if (curChar == MESSAGE_POINTS_TENS) {
             digits[0] = 0;
@@ -1739,16 +1739,20 @@ void Message_DecodeNES(PlayState* play) {
             }
             msgCtx->decodedBuffer.schar[decodedBufPos] = ' ';
             decodedBufPos++;
-            Message_LoadCharNES(play, 'h', &charTexIndex, &spA4, decodedBufPos);
+            Message_LoadCharNES(play, 'S', &charTexIndex, &spA4, decodedBufPos);
             decodedBufPos++;
-            Message_LoadCharNES(play, 'o', &charTexIndex, &spA4, decodedBufPos);
+            Message_LoadCharNES(play, 't', &charTexIndex, &spA4, decodedBufPos);
             decodedBufPos++;
             Message_LoadCharNES(play, 'u', &charTexIndex, &spA4, decodedBufPos);
             decodedBufPos++;
-            Message_LoadCharNES(play, 'r', &charTexIndex, &spA4, decodedBufPos);
+            Message_LoadCharNES(play, 'n', &charTexIndex, &spA4, decodedBufPos);
+			decodedBufPos++;
+            Message_LoadCharNES(play, 'd', &charTexIndex, &spA4, decodedBufPos);
+            decodedBufPos++;
+            Message_LoadCharNES(play, 'e', &charTexIndex, &spA4, decodedBufPos);
             if ((digits[0] != 0) || (digits[1] != 1)) {
                 decodedBufPos++;
-                Message_LoadCharNES(play, 's', &charTexIndex, &spA4, decodedBufPos);
+                Message_LoadCharNES(play, 'n', &charTexIndex, &spA4, decodedBufPos);
             }
         } else if (curChar == MESSAGE_TIME_UNTIL_NEW_DAY) {
             Message_LoadTimeNES(play, curChar, &charTexIndex, &spA4, &decodedBufPos);

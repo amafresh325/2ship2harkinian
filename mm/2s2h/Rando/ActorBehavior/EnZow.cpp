@@ -8,8 +8,8 @@ extern "C" {
 }
 
 void ApplyHookshotHint(u16* textId, bool* loadFromMessageTable) {
-    std::string msg = "I overheard those Pirates talk about treasure "
-                      "%y{{location}}%w that can help you reach the unreachable!";
+    std::string msg = "Ich habe diese Piraten über einen Schatz in %y{{location}}%w reden hören,\x10"
+					  "der dir helfen kann, das Unerreichbare zu erreichen!";
 
     RandoCheckId randoCheckId = Rando::FindItemPlacement(RI_HOOKSHOT);
     CustomMessage::Replace(&msg, "{{location}}", Rando::StaticData::GetLocationNameForHint(randoCheckId, false));
