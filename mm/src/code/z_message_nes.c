@@ -107,7 +107,7 @@ void Message_LoadPluralRupeesNES(PlayState* play, s16* decodedBufPos, s32* offse
     *arg3 = f;
 }
 
-#define RUPEES_STR_EN "Rubin(s)"
+#define RUPEES_STR_EN "Rubin(e)"
 #define RUPEES_STR_DE "Rubin(e)"
 #define RUPEES_STR_FR "Rubis"
 #define RUPEES_STR_SPA "Rupia(s)"

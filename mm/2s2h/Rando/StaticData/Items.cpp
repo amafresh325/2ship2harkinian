@@ -97,7 +97,7 @@ std::map<RandoItemId, RandoStaticItem> Items = {
     RI(RI_MASK_COUPLE,                "die",  "%rMaske der Liebenden%w",               RITYPE_MASK,            ITEM_MASK_COUPLE,                GI_MASK_COUPLE,              GID_MASK_COUPLE),
     RI(RI_MASK_DEKU,                  "die",  "%gDeku-Schale%w",                  RITYPE_MASK,            ITEM_MASK_DEKU,                  GI_MASK_DEKU,                GID_MASK_DEKU),
     RI(RI_MASK_DON_GERO,              "",  "%rDon Geros Maske%w",              RITYPE_MASK,            ITEM_MASK_DON_GERO,              GI_MASK_DON_GERO,            GID_MASK_DON_GERO),
-    RI(RI_MASK_FIERCE_DEITY,          "das",  "%rGesicht der grimmigen Gottheit%w",          RITYPE_MASK,            ITEM_MASK_FIERCE_DEITY,          GI_MASK_FIERCE_DEITY,        GID_MASK_FIERCE_DEITY),
+    RI(RI_MASK_FIERCE_DEITY,          "das",  "%r\nGesicht der grimmigen Gottheit%w",          RITYPE_MASK,            ITEM_MASK_FIERCE_DEITY,          GI_MASK_FIERCE_DEITY,        GID_MASK_FIERCE_DEITY),
     RI(RI_MASK_GARO,                  "",     "%rGaros Maske%w",                RITYPE_MASK,            ITEM_MASK_GARO,                  GI_MASK_GARO,                GID_MASK_GARO),
     RI(RI_MASK_GIANT,                 "die",  "%rMaske des Giganten%w",               RITYPE_MASK,            ITEM_MASK_GIANT,                 GI_MASK_GIANT,               GID_MASK_GIANT),
     RI(RI_MASK_GIBDO,                 "",  "%rGibdos Maske%w",                 RITYPE_MASK,            ITEM_MASK_GIBDO,                 GI_MASK_GIBDO,               GID_MASK_GIBDO),
@@ -257,6 +257,7 @@ std::map<RandoItemId, RandoStaticItem> Items = {
     RI(RI_TRIFORCE_PIECE,             "einen",    "%rTriforce-Splitter%w",      RITYPE_MAJOR,           ITEM_NONE,                       GI_NONE,                     GID_NONE),
     RI(RI_WALLET_ADULT,               "die",  "%rGroße Geldbörse%w",             RITYPE_MAJOR,           ITEM_WALLET_ADULT,               GI_WALLET_ADULT,             GID_WALLET_ADULT),
     RI(RI_WALLET_GIANT,               "die",  "%rRiesenbörse%w",             RITYPE_LESSER,          ITEM_WALLET_GIANT,               GI_WALLET_GIANT,             GID_WALLET_GIANT),
+    RI(RI_WALLET_TYCOON,              "die",  "%rGoldene Geldbörse%w",            RITYPE_LESSER,          ITEM_NONE,                       GI_NONE,                     GID_WALLET_GIANT),
     RI(RI_WOODFALL_BOSS_KEY,          "den",  "%rMaster-Schlüssel%w (%gDämmerwald%w)",          RITYPE_BOSS_KEY,        ITEM_KEY_BOSS,                   GI_KEY_BOSS,                 GID_KEY_BOSS),
     RI(RI_WOODFALL_COMPASS,           "den",  "%rKompass%w (%gDämmerwald%w)",           RITYPE_LESSER,          ITEM_COMPASS,                    GI_COMPASS,                  GID_COMPASS),
     RI(RI_WOODFALL_MAP,               "die",  "%rLabyrinth-Karte%w (%gDämmerwald%w)",               RITYPE_LESSER,          ITEM_DUNGEON_MAP,                GI_MAP,                      GID_DUNGEON_MAP),
@@ -538,6 +539,7 @@ std::map<RandoItemId, std::string> ShopItemNames = {
     { RI_TRIFORCE_PIECE, "Triforce-Splitter" },
     { RI_WALLET_ADULT, "Gro""\x96""e Geldb""\xA8""rse" },
     { RI_WALLET_GIANT, "Riesenb""\xA8""rse" },
+    { RI_WALLET_TYCOON, "Goldene Geldb""\xA8""rse" },
     { RI_WOODFALL_BOSS_KEY, "Master-Schl""\xAC""ssel (D""\x9A""mmerw.)" },
     { RI_WOODFALL_COMPASS, "Kompass (D""\x9A""mmerwald)" },
     { RI_WOODFALL_MAP, "Karte (D""\x9A""mmerwald)" },
@@ -781,6 +783,7 @@ std::map<RandoItemId, std::string> TingleShopItemNames = {
     { RI_TRIFORCE_PIECE, "Triforce-Splitter" },
     { RI_WALLET_ADULT, "Gro""\x96""e Geldb""\xA8""rse" },
     { RI_WALLET_GIANT, "Riesenb""\xA8""rse" },
+    { RI_WALLET_TYCOON, "Goldene Geldb""\xA8""rse" },
     { RI_WOODFALL_BOSS_KEY, "D""\x9A""mmerwald Master-Sch." },
     { RI_WOODFALL_COMPASS, "D""\x9A""mmerwald Kompass" },
     { RI_WOODFALL_MAP, "D""\x9A""mmerwald Karte" },
@@ -887,6 +890,8 @@ const char* GetIconTexturePath(RandoItemId randoItemId) {
             return (const char*)gItemIcons[ITEM_SWORD_KOKIRI];
         case RI_PROGRESSIVE_WALLET:
             return (const char*)gItemIcons[ITEM_WALLET_ADULT];
+        case RI_WALLET_TYCOON:
+            return (const char*)gItemIcons[ITEM_WALLET_GIANT];
         case RI_PROGRESSIVE_LULLABY:
             return (const char*)gItemIcons[ITEM_SONG_LULLABY];
         case RI_PROGRESSIVE_MAGIC:

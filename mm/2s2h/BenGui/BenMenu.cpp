@@ -246,62 +246,15 @@ WidgetInfo& BenMenu::AddWidget(WidgetPath& pathInfo, std::string widgetName, Wid
 // { git shortlog -sn 2332f63..558f59b ; git shortlog -sn dfcc80e..HEAD; } | awk '{n=$1; $1=""; sub(/^ /,""); c[$0]+=n} END{for(a in c) print c[a],a}' | sort -nr | sed -E 's/^[[:space:]]*[0-9]+[[:space:]]+/"/; s/(.+)/\1",/'
 // clang-format on
 std::vector<std::string> contributors = {
-    "ProxySaw", // "Garrett Cox", manual replacement
-    "Archez",   // "Adam Bird", dupe
-    "Eblo",
-    "louist103",
-    "balloondude2",
-    "Caladius",
-    "inspectredc",
-    "sitton76",
-    "mckinlee",
-    "ItsHeckinPat", // "Patrick12115", dupe
-    "briaguya",
-    "Malkierian",
-    "PurpleHato",
-    "Joshua Sanchez",
-    "aMannus",
-    "Jordan Longstaff",
-    "zodiac-ill",
-    "Glought",
-    "rachaellama",
-    "lightmanLP",
-    "Spodi",
-    "Sirius902",
-    "Revo",
-    "lilacLunatic",
-    "ReddestDream",
-    "OtherBlue",
-    "Nicholas Estelami",
-    "Mrlinkwii",
-    "Liam Scholte",
-    "Lars-Christian Selland",
-    "Jameriquiah", // "Jordyn Hardyman", dupe
-    "verbes4",
-    "justawayofthesamurai",
-    "cplaster",
-    "ammar sadaoui",
-    "Travis",
-    "Rozelette",
-    "Reinhardt R. Gaming",
-    "Ralphie Morell",
-    "Quorsor",
-    "Qlonever",
-    "Mothstery",
-    "MegaMech",
-    "Louis",
-    "Kenix3",
-    "Jacob Erly",
-    "Hoeloe",
-    "Ghunzor",
-    "Felix Dietrich",
-    "Extloga",
-    "ErawanJohnson",
-    "Corbin Park",
-    "Captain Kitty Cat",
-    "Ben Willmore",
-    "AltoXorg",
-    "Alejandro Asenjo Nitti",
+    "Ama-Fresh", // "Garrett Cox", manual replacement
+	"Pferde Iyenik!",
+	"Ali aka. Somali",
+	"Thanks to Somali Pirates",
+	"Thanks to Kudistan-Kebap",
+	"Cengo-Polenbestellung",
+	"Ogi Cardmarket",
+	"Ocarina of Time",
+	"UBS AUF DIE EINS!",
 };
 
 void BenMenu::AddSettings() {
@@ -371,14 +324,13 @@ void BenMenu::AddSettings() {
         }
         ImGui::PopStyleColor();
         ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(1.0f, 0.5f, 0.5f, 1.0f));
-        ImGui::SeparatorText("Thank You");
+        ImGui::SeparatorText("Danke lo");
         ImGui::PopStyleColor();
         ImGui::SameLine();
         ImTextureID heartTextureId = Ship::Context::GetInstance()->GetWindow()->GetGui()->GetTextureByName(
             (const char*)gQuestIconHeartContainer2Tex);
         ImGui::Image(heartTextureId, ImVec2(25.0f, 25.0f));
-        ImGui::TextWrapped("Special thanks to our contributors, playtesters, artists, moderators, helpers, and "
-                           "everyone in the larger decomp & N64 communities who make this project possible.\n\n");
+        ImGui::TextWrapped("Special thanks to Mister Fresh325 ihr Wixxa!\n\n");
 
         // Draw auto scrolling list of contributors in columns
         ImGui::SetNextWindowSize(ImVec2(0.0f, ImGui::GetMainViewport()->WorkSize.y / 3));
@@ -397,17 +349,10 @@ void BenMenu::AddSettings() {
         ImGui::SetScrollY(scrollPosition);
 
         // Render the contributors list twice for infinite scroll effect
-        for (int iteration = 0; iteration < 2; iteration++) {
-            for (int column = 0; column < numColumns; column++) {
-                if (column > 0)
-                    ImGui::SameLine();
-
-                ImGui::BeginGroup();
-                for (int i = column; i < contributors.size(); i += numColumns) {
-                    ImGui::Text("%s", contributors.at(i).c_str());
-                }
-                ImGui::EndGroup();
-            }
+        for (int iteration = 0; iteration < 1; iteration++) {
+            for (const auto& contributor : contributors) {
+		ImGui::Text("%s", contributor.c_str());
+			}
         }
         ImGui::EndChild();
 
@@ -1462,6 +1407,9 @@ void BenMenu::AddEnhancements() {
             "Automatically deposits excess Rupees into your bank account when your wallet is full. "
             "Deposits stop when the bank reaches maximum capacity. "
             "Bank rewards are granted automatically. Notifications display deposit amount and new balance."));
+    AddWidget(path, "Faster Rupee Accumulator", WIDGET_CVAR_CHECKBOX)
+        .CVar("gEnhancements.Timesavers.FasterRupeeAccumulator")
+        .Options(CheckboxOptions().Tooltip("Causes your Wallet to fill and empty faster when you gain or lose money."));
 
     // Fixes
     path = { "Enhancements", "Fixes", SECTION_COLUMN_1 };
@@ -1573,6 +1521,14 @@ void BenMenu::AddEnhancements() {
     AddWidget(path, "Hyper Enemies", WIDGET_CVAR_CHECKBOX)
         .CVar("gEnhancements.DifficultyOptions.HyperEnemies")
         .Options(CheckboxOptions().Tooltip("Double the rate at which enemies are updated, making them more difficult"));
+    static const std::unordered_map<int32_t, const char*> bossHealthOptions = { { 1, "1.0x (Standard)" },
+                                                                                { 2, "1.5x" },
+                                                                                { 3, "2.0x" } };
+    AddWidget(path, "Boss Health Multiplier", WIDGET_CVAR_COMBOBOX)
+        .CVar("gEnhancements.DifficultyOptions.BossHealthMultiplier")
+        .Options(ComboboxOptions()
+                     .Tooltip("Multiply the health of all bosses (Restart Required).")
+                     .ComboMap(&bossHealthOptions));
     AddWidget(path, "Damage Multiplier", WIDGET_CVAR_COMBOBOX)
         .CVar("gEnhancements.DifficultyOptions.DamageMultiplier")
         .Options(ComboboxOptions()

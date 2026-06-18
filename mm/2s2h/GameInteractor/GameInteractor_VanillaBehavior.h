@@ -522,6 +522,22 @@ typedef enum {
     // #### `args`
     // - `*DmStk` (unused)
     VB_DRAW_OCARINA_IN_STK_HAND,
+	
+    // #### `result`
+    // ```c
+    // true
+    // ```
+    // #### `args`
+    // - None
+    VB_DRAW_RUPEE_COUNTER,
+
+    // #### `result`
+    // ```c
+    // true
+    // ```
+    // #### `args`
+    // - None
+    VB_DRAW_RUPEE_ICON,
 
     // #### `result`
     // ```c
